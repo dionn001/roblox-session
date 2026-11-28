@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SessionBoard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="/js/dashboard.js" defer></script>
+</head>
+
+<body>
+<aside class="sidebar">
+    <div>
+        <div class="brand">⚡ <span id="brandName">SessionBoard</span></div>
+
+   <ul class="menu">
+    <li class="active" data-page="dashboard">Dashboard</li>
+    <li data-page="sessions">Sessions</li>
+    <li data-page="profile">Profile Settings</li>
+    <li class="admin-only" data-page="settings">Settings</li>
+</ul>
+    </div>
+
+    <button class="btn btn-secondary" onclick="logout()">Log Out</button>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <input type="text" class="search-bar" id="searchInput"
+               placeholder="Search sessions...">
+
+        <div class="user-area">
+            <span class="role-badge" id="roleBadge">MEMBER</span>
+            <div class="user-profile" id="userProfile">Loading...</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="notice" id="maintenanceNotice">
+            ⚠ Maintenance mode is currently enabled.
+        </div>
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+            <div class="calendar-days">
+                <div class="day-pill">S<br>1</div>
+                <div class="day-pill active">M<br>2</div>
+                <div class="day-pill">T<br>3</div>
+                <div class="day-pill">W<br>4</div>
+                <div class="day-pill">T<br>5</div>
+                <div class="day-pill">F<br>6</div>
+                <div class="day-pill">S<br>7</div>
+            </div>
+
+            <div class="header-action">
+                <h1>Dashboard</h1>
+                <button class="btn staff-only" onclick="openModal()">+ Schedule</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Sessions</p>
+                    <h2 id="totalSessions">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Scheduled</p>
+                    <h2 id="scheduledSessions">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Session Types</p>
+                    <h2 id="sessionTypes">0</h2>
+                </div>
+            </div>
+
+            <div class="header-action">
+                <h2>Recent Sessions</h2>
+                <button class="btn btn-secondary" onclick="showPage('sessions')">
+                    View All
+                </button>
+            </div>
+
+            <div id="dashboardSessions"></div>
+        </section>
+
+        <!-- Sessions -->
+        <section class="page" id="sessions">
+            <div class="header-action">
+                <h1>Sessions</h1>
+                <button class="btn staff-only" onclick="openModal()">+ Schedule</button>
+            </div>
+
+            <div id="allSessions"></div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="profile">
+            <div class="header-action">
+                <h1>My Profile</h1>
+            </div>
+
+            <div class="settings-card">
+                <h3>Account Information</h3>
+
+                <div class="field">
+                    <label for="profileEmail">Email Address</label>
+                    <input type="email" id="profileEmail" readonly>
+                </div>
+
+                <div class="field">
+                    <label for="profileRobloxUsername">Roblox Username</label>
+                    <input type="text" id="profileRobloxUsername"
+                           placeholder="Enter your Roblox username"
+                           maxlength="20">
+                </div>
+
+                <div class="field">
+                    <label>Roblox ID</label>
+                    <input type="text" id="profileRobloxId" readonly>
+                </div>
+
+                <div class="field">
+                    <label>Account Role</label>
+                    <input type="text" id="profileRole" readonly>
+                </div>
+
+                <button class="btn" onclick="saveProfile()">Save Profile</button>
+            </div>
+        </section>
+
+        <!-- Admin Settings -->
+        <section class="page" id="settings">
+            <div class="header-action">
+                <h1>Settings</h1>
+            </div>
+
+            <div class="settings-card">
+                <h3>Admin Site Settings</h3>
+
+                <div class="field">
+                    <label for="siteName">Website Name</label>
+                    <input type="text" id="siteName" placeholder="SessionBoard">
+                </div>
+
+                <div class="field">
+                    <label for="username">Default Display Name</label>
+                    <input type="text" id="username" placeholder="Dionn001">
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <p>Maintenance Mode</p>
+                        <small>Show a maintenance warning on the dashboard.</small>
+                    </div>
+                    <input type="checkbox" id="maintenanceMode">
+                </div>
+
+                <button class="btn" onclick="saveSettings()">Save Settings</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Add Session Modal -->
+<div class="modal" id="scheduleModal">
+    <div class="modal-content">
+        <h3>Schedule a Session</h3>
+
+        <input type="text" id="hostInput" placeholder="Host Username">
+
+        <select id="typeInput">
+            <option value="Training">Training</option>
+            <option value="Tryout">Tryout</option>
+            <option value="Shift">Shift</option>
+            <option value="Patrol">Patrol</option>
+        </select>
+
+        <input type="text" id="timeInput" placeholder="Time (e.g. 20:00 CET)">
+
+        <button class="btn" onclick="submitSession()">Save Session</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+    </div>
+</div>
+
+<script src="/js/dashboard.js" defer></script>
+
+</body>
+</html>
+

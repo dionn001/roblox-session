@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — SessionBoard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body {
+    background: radial-gradient(circle at top, #181528, #0d0e12 60%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+.login-card {
+    background: #161822;
+    border: 1px solid #232635;
+    border-radius: 12px;
+    padding: 35px 30px;
+    width: 100%;
+    max-width: 380px;
+}
+.brand { font-weight: bold; font-size: 20px; margin-bottom: 8px; text-align: center; }
+.subtitle { color: #8a8d9b; font-size: 13px; text-align: center; margin-bottom: 24px; }
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 14px;
+    background: #0d0e12;
+    border: 1px solid #2b2e3e;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+}
+input:focus { border-color: #ff5e4d; }
+.btn {
+    width: 100%;
+    background: #ff5e4d;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+.btn:hover { background: #e04b3a; }
+.btn-secondary { background: #252834; }
+.btn-secondary:hover { background: #343847; }
+#msg { font-size: 13px; color: #ff7777; text-align: center; margin-top: 10px; min-height: 18px; }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="brand">⚡ SessionBoard</div>
+    <p class="subtitle">Sign in to access the session dashboard</p>
+
+    <input type="email" id="email" placeholder="Email address">
+    <input type="password" id="password" placeholder="Password (min 6 characters)">
+
+    <button class="btn" onclick="login()">Log In</button>
+    <button class="btn btn-secondary" onclick="signup()">Create Account</button>
+
+    <div id="msg"></div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://kdlbqyzxpsyutgszhezn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_w4JgdmOuebmdvO6jJVEZnw_l9TWmkkw';
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function signup() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const msg = document.getElementById('msg');
+
+    const { error } = await db.auth.signUp({ email, password });
+    if (error) {
+        msg.style.color = '#ff7777';
+        msg.textContent = error.message;
+    } else {
+        msg.style.color = '#4ade80';
+        msg.textContent = 'Account created! You can now click Log In.';
+    }
+}
+
+async function login() {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const msg = document.getElementById('msg');
+
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) {
+        msg.style.color = '#ff7777';
+        msg.textContent = error.message;
+        return;
+    }
+
+    await fetch('/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_token: data.session.access_token })
+    });
+
+    window.location.href = '/dashboard';
+}
+</script>
+</body>
+</html>
